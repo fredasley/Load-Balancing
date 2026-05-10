@@ -1,0 +1,48 @@
+IV. Simulation
+
+a. Round Robin Simulation Observation
+   1. What pattern do you notice? 
+      A strict, repeating sequential pattern (Server1 -> Server2 -> Server3 -> Server1...).
+   2. Is the distribution equal? Why? 
+      Yes, it is practically equal (give or take one request). This happens because Round Robin
+      blindly distributes traffic to the next server in the list, regardless of the servers'
+      actual load, capacity, or performance.
+
+b. Weighted Round Robin Simulation Observation
+   1. Which server handled the most requests? 
+      Server1 handled the most requests (11 out of 20).
+   2. Why did that happen? 
+      Because Server1 was assigned the highest weight (3) compared to Server2 (1) and Server3
+      (2). The algorithm is designed to send a proportionately larger share of the traffic to
+      servers with higher weights to account for better hardware or capacity.
+
+c. Least Connection Simulation Observation
+   1. Which server is selected most often? 
+      In our specific simulation, they were selected almost equally because requests were
+      completed uniformly. In a real-world scenario, the server that processes requests the
+      fastest (and thus frees up connections the fastest) would be selected most often.
+   2. How is this different from Round Robin? 
+      Least Connections is a dynamic algorithm. Instead of just blindly assigning the next
+      server in a sequence, it actively checks the current state of all servers and
+      intelligently routes the new request to whichever server is currently handling the
+      fewest active connections.
+
+
+V. Critical Thinking
+
+1. Which algorithm would you use for a video streaming service (the same use case that we discussed during lecture)? And, why?
+   Least Connections (or a more advanced dynamic algorithm). Video streaming involves long-lived
+   connections and streams can vary drastically in size/bandwidth. Round Robin could accidentally
+   assign several heavy streams to the same server, overloading it. Least Connections prevents this
+   by making sure new streams go to servers that actually have the capacity available at that exact moment.
+
+2. Which is best for uneven server capacities?
+   Weighted Round Robin. It allows administrators to manually assign higher weights to more powerful
+   servers, ensuring they handle more traffic than weaker legacy servers in the same pool.
+
+3. What happens if one server fails?
+   If the load balancer is equipped with health checks, it will detect the
+   failure, remove the failed server from the rotation pool, and automatically distribute all
+   new traffic among the remaining healthy servers. If health checks are not implemented, the
+   load balancer will continue sending traffic to the dead server, resulting in errors or
+   timeouts for users assigned to it.
